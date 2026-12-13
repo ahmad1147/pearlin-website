@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pearl In – Admin</title>
+<script>
+/* set the theme before the page paints */
+try{document.documentElement.dataset.theme=localStorage.getItem('adminTheme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+</script>
+<style>
+:root{--bg:#f6f4f7;--card:#fff;--ink:#1f1522;--mute:#6b6070;--main:#6d2f93;--soft:#f1e8f7;--side:#1c111f;--gold:#d8a64e;--line:#e8e2ea;--ok:#176b3a;--okbg:#e3f4e9;--bad:#a8231c;--badbg:#fdeceb;--field:#fff;--link:#6d2f93;--outbg:#fbf7f7;--off:#cbc2cf;color-scheme:light}
+:root[data-theme=dark]{--bg:#140d17;--card:#1f1624;--ink:#f3edf5;--mute:#b3a6b8;--main:#8b46b4;--soft:#33233d;--side:#0d0810;--line:#372a3e;--ok:#6fd397;--okbg:#153524;--bad:#ff9a93;--badbg:#42191a;--field:#17101b;--link:#cf9ff0;--outbg:#241519;--off:#54465c;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,.file{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:550;white-space:nowrap}
+button:hover,.file:hover{border-color:var(--main)}
+button.main{background:var(--main);border-color:var(--main);color:#fff}
+button.del{color:var(--bad)}
+input,select,textarea{width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px;font-weight:400;color:var(--ink)}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+textarea{min-height:120px}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--mute);margin-bottom:12px}
+h1{font-size:1.45rem;margin:0;letter-spacing:-.01em}
+h2{font-size:1rem;margin:28px 0 10px}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+aside{position:fixed;inset:0 auto 0 0;width:232px;background:var(--side);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:22px;z-index:5}
+.brand{font-weight:700;font-size:1.1rem;padding:0 10px}
+.brand small{display:block;font-weight:400;font-size:.75rem;color:var(--gold)}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#cfc3d3;text-align:left;width:100%}
+nav button:hover{background:#ffffff12;color:#fff}
+nav button.on{background:var(--main);color:#fff}
+.shell{margin-left:232px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1040px;margin:0 auto;padding:22px 24px 0}
+header .row a{color:var(--link);font-weight:600;text-decoration:none;padding:10px 4px}
+main{max-width:1040px;margin:0 auto;padding:6px 24px 130px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid>.card{margin:0}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px;align-items:start}
+.two>.card{margin:0}
+.card h3{font-size:.95rem;margin:0 0 12px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.big{font-size:2.1rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.mute{color:var(--mute);font-size:.85rem;font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-weight:700}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.pill.ok{background:var(--okbg)}.pill.bad{background:var(--badbg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row .grow{flex:1 1 180px}
+.row .price{width:130px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.meter{margin-bottom:14px}
+.meter div{display:flex;justify-content:space-between;font-weight:600}
+.meter i{display:block;height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:5px}
+.meter i b{display:block;height:100%;background:var(--main)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px}
+.chips button{border-radius:99px}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.item .top{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.item .top button.name{flex:1;display:flex;align-items:center;gap:12px;min-width:0;border:0;background:none;padding:0;text-align:left;white-space:normal}
+.item .body{border-top:1px solid var(--line);padding:14px}
+.item.out{background:var(--outbg)}
+.item.out .name{color:var(--mute)}
+.thumb{width:48px;height:48px;object-fit:contain;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--link);font-weight:700;flex:none}
+.file{display:inline-flex;align-items:center;margin:0;color:var(--ink);font-size:.95rem}
+label.switch{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;cursor:pointer;color:var(--ink)}
+.switch input{appearance:none;width:44px;min-height:26px;height:26px;margin:0;padding:0;border-radius:99px;border:0;background:var(--off);position:relative;cursor:pointer;flex:none}
+.switch input::after{content:"";position:absolute;width:20px;height:20px;top:3px;left:3px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--main)}
+.switch input:checked::after{left:21px}
+.switch.danger input:checked{background:var(--bad)}
+
+#bar{position:fixed;left:232px;right:0;bottom:16px;margin:0 auto;width:min(620px,calc(100% - 32px));background:var(--side);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px #0003;z-index:6}
+#bar{border:1px solid #ffffff1f}
+#bar #msg{color:#fff}
+.prefs{display:flex;gap:6px}
+#login .prefs{justify-content:flex-end}
+#login form{background:var(--card)}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--side)}
+#login form{width:min(380px,100%);padding:28px}
+
+@media(max-width:800px){
+  aside{inset:auto 0 0 0;width:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .brand{display:none}
+  nav{flex-direction:row}
+  nav button{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:.68rem;padding:6px 2px;min-height:54px;white-space:normal;line-height:1.2}
+  .shell{margin-left:0}
+  header,main{padding-left:14px;padding-right:14px}
+  main{padding-bottom:170px}
+  #bar{left:0;bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="login" hidden>
+  <form class="card">
+    <div class="prefs"><button type="button" class="langBtn"></button><button type="button" class="themeBtn"></button></div>
+    <h1>Pearl In</h1>
+    <p class="mute" data-de="Melde dich an, um deine Website zu verwalten">Sign in to manage your website</p>
+    <label><span data-de="E-Mail">Email</span><input name="email" type="email" autocomplete="username" required></label>
+    <label><span data-de="Passwort">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="main" style="width:100%" data-de="Anmelden">Sign in</button>
+    <p class="bad" id="loginMsg" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside><div class="brand">Pearl In<small>Topping Station</small></div><nav id="tabs" aria-label="Sections"></nav></aside>
+  <div class="shell">
+    <header><h1 id="title"></h1><div class="row"><span class="prefs"><button type="button" class="langBtn"></button><button type="button" class="themeBtn"></button></span><a href="index.html" target="_blank" data-de="Website ansehen ↗">View website ↗</a><button id="logout" data-de="Abmelden">Sign out</button></div></header>
+    <main id="view"></main>
+  </div>
+  <div id="bar" hidden><span id="msg" role="status"></span><button class="main" id="save" data-de="Speichern">Save changes</button></div>
+</div>
+
+<script src="config.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s);
+const demo=new URLSearchParams(location.search).has('demo');
+const cfg=window.PEARLIN||{};
+const NAMES=['menu','site','builder'];
+let db,data={},meta={},counts=[],dirty=new Set(),tab='home',cat=0;
+
+let lang='en';
+try{lang=localStorage.getItem('adminLang')||(navigator.language.startsWith('de')?'de':'en')}catch(e){}
+const T=(en,de)=>lang==='de'?de:en;
+const locale=()=>T('en-GB','de-DE');
+const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function applyPrefs(){
+  const R=document.documentElement,dark=R.dataset.theme==='dark';R.lang=lang;
+  document.title=T('Pearl In – Admin','Pearl In – Verwaltung');
+  document.querySelectorAll('[data-de]').forEach(n=>{n.dataset.en??=n.textContent;n.textContent=T(n.dataset.en,n.dataset.de)});
+  document.querySelectorAll('.langBtn').forEach(b=>{b.textContent=T('DE','EN');b.setAttribute('aria-label',T('Auf Deutsch wechseln','Switch to English'))});
+  document.querySelectorAll('.themeBtn').forEach(b=>{b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?T('Switch to light theme','Zum hellen Design wechseln'):T('Switch to dark theme','Zum dunklen Design wechseln'))});
+}
+document.querySelectorAll('.langBtn').forEach(b=>b.onclick=()=>{lang=T('de','en');remember('adminLang',lang);applyPrefs();$('#loginMsg').textContent='';if(!$('#app').hidden){render();if(dirty.size)say(T('You have unsaved changes','Nicht gespeicherte Änderungen'))}});
+document.querySelectorAll('.themeBtn').forEach(b=>b.onclick=()=>{const R=document.documentElement;R.dataset.theme=R.dataset.theme==='dark'?'light':'dark';remember('adminTheme',R.dataset.theme);applyPrefs()});
+applyPrefs();
+
+/* element helper: text is always set as text, never as HTML */
+function el(tag,props={},...kids){const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k in n&&k!=='list')n[k]=v;else n.setAttribute(k,v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n}
+const say=(t)=>{$('#msg').textContent=t;$('#bar').hidden=false};
+const touch=name=>{dirty.add(name);$('#save').hidden=false;say(demo?T('Unsaved changes (demo)','Nicht gespeichert (Demo)'):T('You have unsaved changes','Nicht gespeicherte Änderungen'))};
+function field(label,obj,key,file,type='text',cls=''){
+  const i=el('input',{type,value:obj[key]??''});
+  if(type==='number'){i.step='0.1';i.min='0'}
+  i.oninput=()=>{if(type==='number'){if(i.value==='')delete obj[key];else obj[key]=+i.value}else obj[key]=i.value;touch(file)};
+  return el('label',{className:cls},label,i);
+}
+function check(label,obj,key,file,after,cls=''){const i=el('input',{type:'checkbox',role:'switch',checked:!!obj[key]});i.onchange=()=>{obj[key]=i.checked;touch(file);after&&after()};return el('label',{className:'switch '+cls},i,label)}
+function lines(label,obj,key,file){const t=el('textarea',{value:(obj[key]||[]).join('\n')});t.oninput=()=>{obj[key]=t.value.split('\n').map(s=>s.trim()).filter(Boolean);touch(file)};return el('label',{},label+T(' (one per line)',' (eine pro Zeile)'),t)}
+const remove=(list,i,file,what)=>el('button',{type:'button',className:'del',textContent:T('Delete','Löschen'),onclick:()=>{if(!confirm(T(`Really delete “${what||'entry'}”?`,`„${what||'Eintrag'}“ wirklich löschen?`)))return;list.splice(i,1);touch(file);render()}});
+
+function photo(obj,key,file){
+  const input=el('input',{type:'file',accept:'image/webp,image/jpeg,image/png'});
+  input.onchange=async()=>{
+    const f=input.files[0];if(!f)return;
+    if(demo)return alert(T('Photos cannot be uploaded in demo mode.','Im Demo-Modus können keine Fotos hochgeladen werden.'));
+    if(f.size>2*1024*1024)return alert(T('The photo is larger than 2 MB.','Das Foto ist größer als 2 MB.'));
+    const path=crypto.randomUUID()+'.'+f.type.split('/')[1];
+    const{error}=await db.storage.from('photos').upload(path,f);
+    if(error)return alert(T('Upload failed: ','Hochladen fehlgeschlagen: ')+error.message);
+    obj[key]=db.storage.from('photos').getPublicUrl(path).data.publicUrl;touch(file);render();
+  };
+  return el('div',{className:'row'},obj[key]?el('img',{className:'thumb',src:obj[key],alt:''}):null,el('label',{className:'file'},obj[key]?T('Change photo','Foto ändern'):T('Add photo','Foto hinzufügen'),input));
+}
+
+/* ---- pages ---- */
+const DAYS_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+function openState(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:'Europe/Berlin'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),now=p.hour*60+ +p.minute;
+  const mins=t=>{const[a,b]=String(t).split(':');return a*60+ +(b||0)};
+  const day=i=>data.site.hours.find(d=>d.day===DAYS[i])||{closed:true};
+  const end=d=>mins(d.close)<=mins(d.open)?mins(d.close)+1440:mins(d.close);
+  const t=day(wd),y=day((wd+6)%7);
+  const open=(!y.closed&&now+1440<end(y))||(!t.closed&&now>=mins(t.open)&&now<end(t));
+  return{open,today:t.closed?T('Closed today','Heute Ruhetag'):`${T('Today','Heute')} ${t.open}–${t.close}`};
+}
+const card=(title,...kids)=>el('div',{className:'card'},title?el('h3',{},title):null,...kids);
+const tile=(title,big,sub)=>el('div',{className:'card'},el('div',{className:'mute'},title),el('div',{className:'big'},String(big)),el('div',{className:'mute'},sub||''));
+const allItems=()=>data.menu.categories.flatMap(c=>c.groups.flatMap(g=>g.items.map(i=>({i,where:g.title}))));
+const go=t=>{tab=t;render();scrollTo(0,0)};
+function soldOut(){
+  const items=allItems(),out=items.filter(x=>x.i.soldOut);
+  const results=el('div');
+  const search=el('input',{type:'search',placeholder:T('Search a product to mark it sold out','Produkt suchen und als ausverkauft markieren'),'aria-label':T('Search a product to mark it sold out','Produkt suchen und als ausverkauft markieren')});
+  const row=(x,text)=>el('div',{className:'line'},el('span',{},x.i.name,el('div',{className:'mute'},x.where)),
+    el('button',{textContent:text,onclick:()=>{x.i.soldOut=!x.i.soldOut;touch('menu');render()}}));
+  search.oninput=()=>{const q=search.value.trim().toLowerCase();results.replaceChildren(...(q?items.filter(x=>!x.i.soldOut&&x.i.name.toLowerCase().includes(q)).slice(0,6).map(x=>row(x,T('Mark sold out','Ausverkauft'))):[]))};
+  return card(T('Sold out (','Ausverkauft (')+out.length+')',search,results,out.length?out.map(x=>row(x,T('Back in stock','Wieder da'))):el('p',{className:'mute'},T('Everything is available.','Alles ist verfügbar.')));
+}
+function home(){
+  const n=(kind,k)=>Number(counts.find(c=>c.kind===kind)?.[k]||0);
+  const o=openState();
+  const last=Object.values(meta).filter(m=>m.updated_at).sort((a,b)=>b.updated_at.localeCompare(a.updated_at))[0];
+  const clicks=[['Lieferando','lieferando'],['Wolt','wolt'],['Uber Eats','ubereats'],[T('Phone calls','Anrufe'),'phone']].map(([t,k])=>[t,n(k,'month'),n(k,'today')]);
+  const max=Math.max(1,...clicks.map(c=>c[1]));
+  return[
+    el('div',{className:'card hero'},
+      el('div',{},el('span',{className:'pill '+(o.open?'ok':'bad')},o.open?T('Open now','Jetzt geöffnet'):T('Closed now','Geschlossen')),el('div',{className:'mute'},o.today+T(' · Salzgitter time',' · Ortszeit Salzgitter'))),
+      el('div',{className:'row'},el('button',{textContent:T('Change hours','Zeiten ändern'),onclick:()=>go('hours')}),el('button',{className:'main',textContent:T('Edit menu','Speisekarte bearbeiten'),onclick:()=>go('menu')}))),
+    el('h2',{},T('Visitors','Besucher')),
+    el('div',{className:'grid'},tile(T('Today','Heute'),n('visit','today')),tile(T('Last 7 days','Letzte 7 Tage'),n('visit','week')),tile(T('Last 30 days','Letzte 30 Tage'),n('visit','month'))),
+    demo?el('p',{className:'mute'},T('Demo mode: real numbers appear after Supabase is connected.','Demo-Modus: Echte Zahlen erscheinen, sobald Supabase verbunden ist.')):null,
+    el('div',{className:'two'},
+      soldOut(),
+      card(T('Order clicks, last 30 days','Bestell-Klicks, letzte 30 Tage'),clicks.map(([t,m,d])=>el('div',{className:'meter'},el('div',{},el('span',{},t),el('span',{},String(m))),el('i',{},el('b',{style:'width:'+m/max*100+'%'})),el('span',{className:'mute'},d+T(' today',' heute')))))),
+    el('p',{className:'mute'},allItems().length+T(' products in ',' Produkte in ')+data.menu.categories.length+T(' categories. ',' Kategorien. ')+(last?T('Last saved ','Zuletzt gespeichert: ')+new Date(last.updated_at).toLocaleString(locale())+T(' by ',' von ')+last.updated_by+'.':T('No changes saved yet.','Noch nichts gespeichert.')))
+  ];
+}
+const openItems=new WeakSet();
+const money=v=>Number(v||0).toFixed(2)+' €';
+const price=(it,g)=>g.priceM==null?money(it.price):money(it.priceM??g.priceM)+' / '+money(it.priceL??g.priceL??g.priceM)+(it.priceM!=null||it.priceL!=null?T(' · own price',' · eigener Preis'):'');
+const ownPrice=(label,it,key,standard)=>{const l=field(label,it,key,'menu','number','price');l.querySelector('input').placeholder=standard??'';return l};
+function product(g,it,i){
+  const sized=g.priceM!=null;
+  const thumb=it.photo?el('img',{className:'thumb',src:it.photo,alt:'',loading:'lazy'}):el('span',{className:'thumb'},(it.name||'?')[0]);
+  const title=el('b',{},it.name||T('New product','Neues Produkt')),sub=el('div',{className:'mute'},price(it,g));
+  const body=el('div',{className:'body',hidden:!openItems.has(it)},
+    el('div',{className:'row'},field(T('Name','Name'),it,'name','menu','text','grow'),sized?null:field(T('Price (€)','Preis (€)'),it,'price','menu','number','price')),
+    sized?el('div',{className:'row'},ownPrice(T('Own price Medium (€)','Eigener Preis Medium (€)'),it,'priceM',g.priceM),ownPrice(T('Own price Large (€)','Eigener Preis Large (€)'),it,'priceL',g.priceL??g.priceM)):null,
+    el('div',{className:'row'},photo(it,'photo','menu'),remove(g.items,i,'menu',it.name)));
+  const head=el('button',{type:'button',className:'name','aria-expanded':String(openItems.has(it)),onclick:()=>{body.hidden=!body.hidden;body.hidden?openItems.delete(it):openItems.add(it);head.setAttribute('aria-expanded',String(!body.hidden))}},thumb,el('span',{},title,sub));
+  const box=el('div',{className:'item'+(it.soldOut?' out':'')},el('div',{className:'top'},head,check(T('Sold out','Ausverkauft'),it,'soldOut','menu',()=>box.classList.toggle('out',it.soldOut),'danger')),body);
+  body.addEventListener('input',()=>{title.textContent=it.name||T('New product','Neues Produkt');sub.textContent=price(it,g)});
+  return box;
+}
+function menu(){
+  const cats=data.menu.categories,c=cats[cat];
+  const chips=el('div',{className:'chips'},cats.map((x,i)=>el('button',{textContent:x.title,className:i===cat?'on':'','aria-pressed':String(i===cat),onclick:()=>{cat=i;render()}})));
+  const list=el('div',{},c.groups.map(g=>el('section',{},el('h2',{},g.title),
+    g.priceM!=null?el('div',{className:'card row'},field(T('Price Medium (€)','Preis Medium (€)'),g,'priceM','menu','number','price'),field(T('Price Large (€)','Preis Large (€)'),g,'priceL','menu','number','price'),el('span',{className:'mute'},T('Standard price. Tap a product to give it its own price.','Standardpreis. Produkt antippen, um einen eigenen Preis zu setzen.'))):null,
+    g.items.map((it,i)=>product(g,it,i)),
+    el('button',{textContent:T('+ Add product','+ Produkt hinzufügen'),onclick:()=>{const it=g.priceM!=null?{name:''}:{name:'',price:0};g.items.push(it);openItems.add(it);touch('menu');render()}}),
+    g.extras?.length?card('Extras',g.extras.map(x=>el('div',{className:'row'},field(T('Name','Name'),x,'name','menu','text','grow'),field(T('Extra price (€)','Aufpreis (€)'),x,'price','menu','number','price')))):null)));
+  const search=el('input',{type:'search',placeholder:T('Search in ','Suchen in ')+c.title,'aria-label':T('Search in ','Suchen in ')+c.title});
+  search.oninput=()=>{const q=search.value.trim().toLowerCase();list.querySelectorAll('.item').forEach(b=>b.hidden=!b.querySelector('.name b').textContent.toLowerCase().includes(q))};
+  return[chips,search,list];
+}
+function hours(){
+  return[el('h2',{},T('Opening hours','Öffnungszeiten')),data.site.hours.map(d=>el('div',{className:'card row'},
+    el('b',{className:'grow'},T(DAYS_EN[DAYS.indexOf(d.day)],d.day)),field(T('Opens','Öffnet'),d,'open','site','time','price'),field(T('Closes','Schließt'),d,'close','site','time','price'),check(T('Closed','Ruhetag'),d,'closed','site')))];
+}
+function texts(){
+  const s=data.site;
+  return[el('h2',{},T('Home page','Startseite')),el('div',{className:'card'},field(T('Headline','Überschrift'),s,'headline','site'),field(T('Introduction','Einleitung'),s,'intro','site'),lines(T('Scrolling banner','Laufband'),s,'marquee','site')),
+    el('h2',{},T('Contact','Kontakt')),el('div',{className:'card'},field(T('Phone','Telefon'),s,'phone','site','tel'),field(T('Street','Straße'),s,'street','site'),field(T('Postcode and city','PLZ und Ort'),s,'city','site')),
+    el('h2',{},T('Delivery services (empty = hidden)','Lieferdienste (leer = ausblenden)')),el('div',{className:'card'},field('Lieferando',s.delivery,'lieferando','site','url'),field('Wolt',s.delivery,'wolt','site','url'),field('Uber Eats',s.delivery,'ubereats','site','url')),
+    el('h2',{},'Social Media'),el('div',{className:'card'},field('Instagram',s.social,'instagram','site','url'),field('TikTok',s.social,'tiktok','site','url'),field('Facebook',s.social,'facebook','site','url'))];
+}
+function builder(){
+  return Object.values(data.builder).map(b=>[el('h2',{},b.title),el('div',{className:'card'},field(T('Base price (€)','Grundpreis (€)'),b,'base','builder','number')),
+    b.steps.map(s=>el('div',{className:'card'},el('b',{},s.title),
+      s.type==='extras'?s.extras.map(x=>el('div',{className:'row'},field('Extra',x,'name','builder','text','grow'),field(T('Price (€)','Preis (€)'),x,'price','builder','number','price')))
+      :[s.type==='multi'?el('div',{className:'row'},field(T('Included choices','Anzahl inklusive'),s,'free','builder','number','grow'),field(T('Price per additional (€)','Preis je weitere (€)'),s,'add','builder','number','grow')):null,lines(T('Choices','Auswahl'),s,'options','builder')]))]);
+}
+const PAGES={home:['Overview',home,'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],menu:['Menu',menu,'<path d="M6 8h12l-1.5 13h-9zM5 8h14M13 8l2-5"/>'],hours:['Opening hours',hours,'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],texts:['Texts & contact',texts,'<path d="M4 6h16M4 12h16M4 18h10"/>'],builder:['Builder',builder,'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>']};
+const DE={home:'Übersicht',menu:'Speisekarte',hours:'Öffnungszeiten',texts:'Texte & Kontakt',builder:'Konfigurator'};
+const label=k=>T(PAGES[k][0],DE[k]);
+function render(){
+  $('#tabs').replaceChildren(...Object.entries(PAGES).map(([k,[,,icon]])=>{const b=el('button',{className:k===tab?'on':'',onclick:()=>go(k)});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>';b.append(el('span',{},label(k)));if(k===tab)b.setAttribute('aria-current','page');return b}));
+  $('#title').textContent=label(tab);
+  $('#view').replaceChildren(...[PAGES[tab][1]()].flat(Infinity).filter(Boolean));
+  if(!dirty.size)$('#bar').hidden=true;
+}
+
+/* ---- data ---- */
+const file=async n=>(await fetch(`content/${n}.json`,{cache:'no-cache'})).json();
+async function open_(){
+  let rows=[];
+  if(!demo){
+    const r=await db.from('content').select('*');
+    if(r.error)throw r.error;rows=r.data;
+    const s=await db.rpc('stats');if(s.error)throw s.error;counts=s.data;
+  }
+  for(const n of NAMES){const row=rows.find(r=>r.name===n);data[n]=row?row.data:await file(n);meta[n]=row||{};if(!row&&!demo)dirty.add(n)}
+  $('#login').hidden=true;$('#app').hidden=false;
+  render();
+  if(dirty.size){$('#save').hidden=false;say(T('First start: please save once to copy the content.','Erster Start: bitte einmal speichern.'))}
+}
+$('#save').onclick=async()=>{
+  if(demo)return say(T('Demo mode: nothing is saved.','Demo-Modus: Es wird nichts gespeichert.'));
+  if(data.menu.categories.some(c=>c.groups.some(g=>g.items.some(i=>!i.name.trim()))))return say(T('A product has no name.','Ein Produkt hat keinen Namen.'));
+  $('#save').disabled=true;say(T('Saving …','Speichert …'));
+  const{data:rows,error}=await db.from('content').upsert([...dirty].map(n=>({name:n,data:data[n]}))).select('name,updated_at,updated_by');
+  $('#save').disabled=false;
+  if(error)return say(T('Not saved: ','Nicht gespeichert: ')+error.message);
+  rows.forEach(r=>meta[r.name]=r);dirty.clear();render();say(T('Saved ✓','Gespeichert ✓'));$('#save').hidden=true;
+  setTimeout(()=>{if(!dirty.size)$('#bar').hidden=true},2500);
+};
+addEventListener('beforeunload',e=>{if(dirty.size&&!demo)e.preventDefault()});
+
+/* ---- login ---- */
+const showLogin=msg=>{$('#app').hidden=true;$('#login').hidden=false;$('#loginMsg').textContent=msg||''};
+async function enter(){
+  const{data:ok,error}=await db.rpc('is_admin');
+  if(error||!ok){await db.auth.signOut();return showLogin(error?T('Error: ','Fehler: ')+error.message:T('This account has no permission.','Dieses Konto hat keine Berechtigung.'))}
+  await open_();
+}
+$('#logout').onclick=async()=>{if(db)await db.auth.signOut();dirty.clear();location.href='admin.html'};
+if(demo)open_();
+else if(!cfg.url||!cfg.key)showLogin(T('Not set up yet: add the Supabase details to config.js.','Noch nicht eingerichtet: Supabase-Daten in config.js eintragen.'));
+else{
+  const{createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  db=createClient(cfg.url,cfg.key);
+  $('#login form').onsubmit=async e=>{
+    e.preventDefault();const f=new FormData(e.target);
+    const{error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});
+    if(error)return showLogin(error.code==='invalid_credentials'?T('Wrong email or password.','E-Mail oder Passwort ist falsch.'):T('Sign in failed: ','Anmeldung fehlgeschlagen: ')+error.message);
+    enter().catch(x=>showLogin(T('Error: ','Fehler: ')+x.message));
+  };
+  const{data:s}=await db.auth.getSession();
+  if(s.session)enter().catch(x=>showLogin(T('Error: ','Fehler: ')+x.message));else showLogin();
+}
+$('#login form').addEventListener('submit',e=>e.preventDefault());
+</script>
+</body>
+</html>

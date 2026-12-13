@@ -651,6 +651,7 @@ body,.band,.oc,.step,.vc,.sum,nav,.party,details{transition:background-color .5s
 
 <footer><span class="script">Pearl In Topping Station</span>Sip. Smile. Repeat. · Chemnitzer Straße 13, 38226 Salzgitter<p class="dev">Developed by <b>Majed Almazlom</b></p></footer>
 
+<script src="config.js"></script>
 <script>
 (async()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -658,7 +659,17 @@ const eur=n=>n.toFixed(2).replace('.',',')+' €';
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const MILK='<div class="milk"><span>Normale Milch</span><span>Laktosefreie Milch</span><span>Kokosmilch</span><span>Hafermilch</span></div>';
 /* content: edited in the control panel, stored in content/*.json */
-const load=async n=>{const r=await fetch(`content/${n}.json`,{cache:'no-cache'});if(!r.ok)throw new Error(n+': '+r.status);return r.json()};
+const DB=window.PEARLIN?.url&&window.PEARLIN?.key?window.PEARLIN:null;
+const api=(path,opt={})=>fetch(DB.url+'/rest/v1/'+path,{...opt,headers:{apikey:DB.key,'Content-Type':'application/json'}});
+/* saved content from the database; the JSON files are the fallback */
+const saved=DB?await api('content?select=name,data',{signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():[]).catch(()=>[]):[];
+const load=async n=>{const row=saved.find(x=>x.name===n);if(row)return row.data;const r=await fetch(`content/${n}.json`,{cache:'no-cache'});if(!r.ok)throw new Error(n+': '+r.status);return r.json()};
+/* anonymous counter for the admin dashboard */
+if(DB&&!['localhost','127.0.0.1'].includes(location.hostname)){
+  const count=kind=>api('events',{method:'POST',keepalive:true,body:JSON.stringify({kind})}).catch(()=>{});
+  try{if(!sessionStorage.getItem('pearlVisit')){sessionStorage.setItem('pearlVisit','1');count('visit')}}catch(e){count('visit')}
+  addEventListener('click',e=>{const u=e.target.closest('a')?.getAttribute('href')||'';const k=u.startsWith('tel:')?'phone':['lieferando','wolt','ubereats'].find(x=>u.includes(x));if(k)count(k)});
+}
 const [MENU,BUILD,SITE]=await Promise.all(['menu','builder','site'].map(load));
 const M=MENU.categories;
 let phCur='';
@@ -719,8 +730,8 @@ function moveInd(){const b=$('.pills button.on');if(!b)return;$('#ind').style.le
 const sized=g=>g.priceM!=null&&g.priceM!=='';
 function rows(g){
   let d=0;const li=(n,p,x,k,out)=>`<li class="${x?'x':''}${k?' hp':''}" ${k?`data-ph="${k}" tabindex="0"`:''} style="animation-delay:${(d++)*.035}s${out?';text-decoration:line-through':''}">${k?`<img class="th" src="${k}" alt="" loading="lazy">`:''}<span class="n">${n}${out?' (ausverkauft)':''}</span><span class="f"></span><span class="p" ${p.length?`data-m="${p[0]}" data-l="${p[1]}"`:''}>${x?'+':''}${eur(p.length?p[size]:p)}</span></li>`;
-  const p=sized(g)?[g.priceM,g.priceL??g.priceM]:null;
-  return (g.items||[]).map(i=>li(i.name,p||i.price||0,0,i.photo,i.soldOut)).join('')+(g.extras||[]).map(x=>li(x.name,x.price,1)).join('');
+  const p=i=>sized(g)?[i.priceM??g.priceM,i.priceL??g.priceL??g.priceM]:i.price||0;
+  return (g.items||[]).map(i=>li(i.name,p(i),0,i.photo,i.soldOut)).join('')+(g.extras||[]).map(x=>li(x.name,x.price,1)).join('');
 }
 function show(id){
   const c=M.find(m=>m.id===id);
@@ -863,7 +874,8 @@ function mupd(){
   cupg.classList.toggle('md',MX.s===0);
   liq.style.transform=`translateY(${MX.s?108:122}px)`;
   const bg=M.find(m=>m.id==='bubble')?.groups[0],boba=bg?.extras?.[0]?.price??1;
-  const p=(bg?(MX.s?bg.priceL:bg.priceM):(MX.s?6:5))+(MX.x?boba:0);
+  const own=bg?.items.find(i=>i.name===MX.f);
+  const p=(bg?(MX.s?own?.priceL??bg.priceL:own?.priceM??bg.priceM):(MX.s?6:5))+(MX.x?boba:0);
   $('#mtot').textContent=eur(p);
   $('#mname').textContent=`${MX.f} Bubble Tea · ${MX.s?'Large':'Medium'}${MX.x?' · Extra Boba':''}`;
 }
@@ -941,7 +953,11 @@ function abUpd(changedF){
   $('#abIng').innerHTML=ing.map(([n,svg],i)=>`<li style="animation-delay:${i*.05}s"><i>${svg}</i>${n}</li>`).join('');}
  $('#abName').textContent=`Açaí Bowl ${f.n}`;$('#abSumName').textContent=`Açaí Bowl ${f.n}`;
  $('#abSumSize').textContent=`Größe ${st.s} · ${ML[st.s]}`;$('#abSizeTag').textContent=`${st.s} · ${ML[st.s]}`;
- $('#abTot').textContent=eur(PR[st.s]);
+ /* a flavour with its own price overrides the standard bowl price */
+ const own=ag?.items.find(i=>i.name.startsWith(f.n)||f.n.startsWith(i.name.replace(/-.*/,'')));
+ const pr={M:own?.priceM??PR.M,L:own?.priceL??PR.L};
+ $$('#abSizes button').forEach(b=>b.querySelector('em').textContent=eur(pr[b.dataset.s]));
+ $('#abTot').textContent=eur(pr[st.s]);
 }
 $('#abFlv').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;$$('#abFlv button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});st.f=AF.find(f=>f.k===b.dataset.k);abUpd(1);if(innerWidth<900){const r=$('#abStage').getBoundingClientRect();if(r.bottom<80||r.top>innerHeight)$('#abStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}};
 $('#abSizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#abSizes button').forEach(x=>x.classList.toggle('on',x===b));st.s=b.dataset.s;abUpd(0)};

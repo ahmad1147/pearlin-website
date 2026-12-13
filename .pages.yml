@@ -34,6 +34,8 @@ content:
                 fields:
                   - { name: name, label: Name, type: string, required: true }
                   - { name: price, label: "Preis (nur ohne Medium/Large)", type: number }
+                  - { name: priceM, label: Eigener Preis Medium, type: number }
+                  - { name: priceL, label: Eigener Preis Large, type: number }
                   - { name: photo, label: Foto, type: image }
                   - { name: soldOut, label: Ausverkauft, type: boolean }
               - name: extras
