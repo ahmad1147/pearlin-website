@@ -1,0 +1,660 @@
+{
+  "categories": [
+    {
+      "id": "bubble",
+      "title": "Bubble Tea",
+      "subtitle": "17 fruchtige Sorten",
+      "image": "img/bubbletea.jpg",
+      "photo": "img/p/green_apple_bubble_tea.webp",
+      "groups": [
+        {
+          "title": "Bubble Tea",
+          "priceM": 5,
+          "priceL": 6,
+          "milk": false,
+          "items": [
+            {
+              "name": "Erdbeere"
+            },
+            {
+              "name": "Blaubeere"
+            },
+            {
+              "name": "Himbeere"
+            },
+            {
+              "name": "Drachenfrucht"
+            },
+            {
+              "name": "Honigmelone"
+            },
+            {
+              "name": "Wassermelone"
+            },
+            {
+              "name": "Grüner Apfel",
+              "photo": "img/p/green_apple_bubble_tea.webp"
+            },
+            {
+              "name": "Brown Sugar"
+            },
+            {
+              "name": "Maracuja"
+            },
+            {
+              "name": "Kirsche"
+            },
+            {
+              "name": "Mango"
+            },
+            {
+              "name": "Litschi",
+              "photo": "img/p/litschi_bubble_tea.webp"
+            },
+            {
+              "name": "Traube"
+            },
+            {
+              "name": "Kiwi"
+            },
+            {
+              "name": "Ananas"
+            },
+            {
+              "name": "Zitrone"
+            },
+            {
+              "name": "Pfirsich",
+              "photo": "img/p/pfirsich_bubble_tea.webp"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milktea",
+      "title": "Milk Tea",
+      "subtitle": "Cremig mit Perlen",
+      "image": "img/milktea.jpg",
+      "photo": "img/p/brown_sugar_milk_tea.webp",
+      "groups": [
+        {
+          "title": "Milk Tea",
+          "priceM": 5,
+          "priceL": 6,
+          "milk": true,
+          "items": [
+            {
+              "name": "Brown Sugar",
+              "photo": "img/p/brown_sugar_milk_tea.webp"
+            },
+            {
+              "name": "Crème Brûlée"
+            },
+            {
+              "name": "Black",
+              "photo": "img/p/black_milk_tea.webp"
+            },
+            {
+              "name": "Erdbeere",
+              "photo": "img/p/erdbeere_milk_tea.webp"
+            },
+            {
+              "name": "Blaubeere",
+              "photo": "img/p/blueberry_milk_tea.webp"
+            },
+            {
+              "name": "Mango"
+            },
+            {
+              "name": "Wassermelone"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matcha",
+      "title": "Matcha",
+      "subtitle": "Iced Latte in 10 Varianten",
+      "image": "img/matcha.jpg",
+      "photo": "img/p/erdbeere_matcha.webp",
+      "groups": [
+        {
+          "title": "Matcha Iced Latte",
+          "priceM": 6,
+          "priceL": 7,
+          "milk": true,
+          "items": [
+            {
+              "name": "Matcha Latte"
+            },
+            {
+              "name": "Karamell"
+            },
+            {
+              "name": "Haselnuss"
+            },
+            {
+              "name": "Vanille"
+            },
+            {
+              "name": "Brown Sugar"
+            },
+            {
+              "name": "Kokos"
+            },
+            {
+              "name": "Erdbeere",
+              "photo": "img/p/erdbeere_matcha.webp"
+            },
+            {
+              "name": "Blaubeere",
+              "photo": "img/p/blaubeer_matcha.webp"
+            },
+            {
+              "name": "Himbeere"
+            },
+            {
+              "name": "Mango",
+              "photo": "img/p/mango_matcha.webp"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frappe",
+      "title": "Frappé",
+      "subtitle": "Mit Sahnehaube",
+      "image": "img/frappe.jpg",
+      "photo": "img/p/caramel_frappe.webp",
+      "groups": [
+        {
+          "title": "Frappé",
+          "priceM": 6,
+          "priceL": 7,
+          "milk": false,
+          "items": [
+            {
+              "name": "Karamell",
+              "photo": "img/p/caramel_frappe.webp"
+            },
+            {
+              "name": "Haselnuss"
+            },
+            {
+              "name": "Vanille",
+              "photo": "img/p/frappe_vanille.webp"
+            },
+            {
+              "name": "Mocha",
+              "photo": "img/p/mocha_frappe.webp"
+            },
+            {
+              "name": "Weiße Mocha"
+            },
+            {
+              "name": "Pumpkin"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shakes",
+      "title": "Milchshakes",
+      "subtitle": "Oreo, Raffaello, Lotus & mehr",
+      "image": "img/latte.jpg",
+      "photo": "img/p/oreo_milchshake.webp",
+      "groups": [
+        {
+          "title": "Milchshakes",
+          "priceM": 6,
+          "priceL": 7.5,
+          "milk": true,
+          "items": [
+            {
+              "name": "Oreo",
+              "photo": "img/p/oreo_milchshake.webp"
+            },
+            {
+              "name": "Raffaello",
+              "photo": "img/p/raffaello_milchshake.webp"
+            },
+            {
+              "name": "Lotus",
+              "photo": "img/p/lotus_milchshake.webp"
+            },
+            {
+              "name": "Giotto",
+              "photo": "img/p/giotto_shake.webp"
+            },
+            {
+              "name": "Bueno",
+              "photo": "img/p/bueno_reeses_shake.webp"
+            },
+            {
+              "name": "Reeses",
+              "photo": "img/p/bueno_reeses_shake.webp"
+            },
+            {
+              "name": "Pistazie",
+              "photo": "img/p/pistazien_milchshake.webp"
+            },
+            {
+              "name": "Yogurette"
+            },
+            {
+              "name": "Erdbeere",
+              "photo": "img/p/erdbeere_milchshake.webp"
+            },
+            {
+              "name": "Vanille",
+              "photo": "img/p/vanille_milchshake.webp"
+            },
+            {
+              "name": "Schokolade"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            },
+            {
+              "name": "Mit Protein",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soda",
+      "title": "Soda",
+      "subtitle": "Spritzig mit Boba",
+      "image": "img/soda.jpg",
+      "photo": "img/p/blue_ocean_soda.webp",
+      "groups": [
+        {
+          "title": "Soda",
+          "priceM": 5,
+          "priceL": 6,
+          "milk": false,
+          "items": [
+            {
+              "name": "Blue Ocean",
+              "photo": "img/p/blue_ocean_soda.webp"
+            },
+            {
+              "name": "Fresh Berry"
+            },
+            {
+              "name": "Cherry Lady",
+              "photo": "img/p/cherry_lady_soda.webp"
+            },
+            {
+              "name": "Passion Dream"
+            },
+            {
+              "name": "Fizzy Melone",
+              "photo": "img/p/fizzy_melone_soda.webp"
+            },
+            {
+              "name": "Sunny Mango"
+            },
+            {
+              "name": "Applush"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acai",
+      "title": "Açaí Bowl",
+      "subtitle": "Mit frischen Früchten",
+      "image": "img/acai.jpg",
+      "photo": "img/p/bueno_acai.webp",
+      "groups": [
+        {
+          "title": "Açaí Bowl",
+          "priceM": 6.5,
+          "priceL": 8,
+          "milk": false,
+          "items": [
+            {
+              "name": "Erdnussbutter"
+            },
+            {
+              "name": "Kokos-Cream",
+              "photo": "img/p/kokos_acai.webp"
+            },
+            {
+              "name": "Pistazien-Cream",
+              "photo": "img/p/pistazien_acai.webp"
+            },
+            {
+              "name": "Nutella"
+            },
+            {
+              "name": "Lotus-Cream"
+            },
+            {
+              "name": "Bueno-Cream",
+              "photo": "img/p/bueno_acai.webp"
+            },
+            {
+              "name": "Weiße Schoko",
+              "photo": "img/p/weisse_schoko_acai.webp"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Cream",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iced",
+      "title": "Iced Coffee",
+      "subtitle": "Kalt, cremig, aromatisch",
+      "image": "img/iced.jpg",
+      "photo": "img/p/caramel_iced_coffee.webp",
+      "groups": [
+        {
+          "title": "Iced Coffee",
+          "priceM": 6,
+          "priceL": 7,
+          "milk": true,
+          "items": [
+            {
+              "name": "Karamell",
+              "photo": "img/p/caramel_iced_coffee.webp"
+            },
+            {
+              "name": "Haselnuss"
+            },
+            {
+              "name": "Vanille"
+            },
+            {
+              "name": "Brown Sugar"
+            },
+            {
+              "name": "Lotus"
+            },
+            {
+              "name": "Pistazie"
+            },
+            {
+              "name": "Mocha"
+            },
+            {
+              "name": "Weiße Mocha"
+            },
+            {
+              "name": "Bueno",
+              "photo": "img/p/bueno_latte.webp"
+            },
+            {
+              "name": "Pumpkin Spice"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        },
+        {
+          "title": "Iced Americano",
+          "priceM": 6,
+          "priceL": 7,
+          "milk": false,
+          "items": [
+            {
+              "name": "Karamell"
+            },
+            {
+              "name": "Haselnuss"
+            },
+            {
+              "name": "Vanille"
+            },
+            {
+              "name": "Brown Sugar"
+            },
+            {
+              "name": "Lotus"
+            },
+            {
+              "name": "Pistazie"
+            },
+            {
+              "name": "Mocha"
+            },
+            {
+              "name": "Weiße Mocha"
+            },
+            {
+              "name": "Bueno"
+            },
+            {
+              "name": "Pumpkin Spice"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Extra Boba",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warm",
+      "title": "Warme Getränke",
+      "subtitle": "Kaffee Latte & Klassiker",
+      "image": "img/hot.jpg",
+      "photo": "img/p/mocha_latte.webp",
+      "groups": [
+        {
+          "title": "Kaffee Latte",
+          "priceM": 6,
+          "priceL": 7,
+          "milk": true,
+          "items": [
+            {
+              "name": "Karamell"
+            },
+            {
+              "name": "Haselnuss"
+            },
+            {
+              "name": "Vanille"
+            },
+            {
+              "name": "Brown Sugar"
+            },
+            {
+              "name": "Lotus",
+              "photo": "img/p/lotus_latte.webp"
+            },
+            {
+              "name": "Pistazie",
+              "photo": "img/p/pistazien_latte.webp"
+            },
+            {
+              "name": "Mocha",
+              "photo": "img/p/mocha_latte.webp"
+            },
+            {
+              "name": "Weiße Mocha",
+              "photo": "img/p/weisse_mocha_latte.webp"
+            },
+            {
+              "name": "Bueno"
+            },
+            {
+              "name": "Pumpkin Spice"
+            }
+          ],
+          "extras": [
+            {
+              "name": "Mit Tapioka",
+              "price": 1
+            }
+          ]
+        },
+        {
+          "title": "Heiße Getränke",
+          "items": [
+            {
+              "name": "Cappuccino",
+              "price": 3.5
+            },
+            {
+              "name": "Italian Cappuccino",
+              "price": 3.5
+            },
+            {
+              "name": "Espresso",
+              "price": 3
+            },
+            {
+              "name": "Double Espresso",
+              "price": 5.5
+            },
+            {
+              "name": "Espresso Macchiato",
+              "price": 3
+            },
+            {
+              "name": "Latte Macchiato",
+              "price": 3.5
+            },
+            {
+              "name": "Kaffee",
+              "price": 3
+            },
+            {
+              "name": "Kaffee Latte",
+              "price": 3.5
+            },
+            {
+              "name": "Kaffee Crema",
+              "price": 3
+            },
+            {
+              "name": "Americano",
+              "price": 3
+            },
+            {
+              "name": "Kakao",
+              "price": 3.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweets",
+      "title": "Waffeln & Pancakes",
+      "subtitle": "Bubble Waffel & Mini Pancakes",
+      "image": "img/waffle.jpg",
+      "groups": [
+        {
+          "title": "Bubble Waffel",
+          "items": [
+            {
+              "name": "Bubble Waffel (Schritt 1–6)",
+              "price": 9
+            },
+            {
+              "name": "Nur mit Puderzucker",
+              "price": 5
+            },
+            {
+              "name": "Nur mit Nutella",
+              "price": 5.5
+            },
+            {
+              "name": "Eiskugel",
+              "price": 1.5
+            },
+            {
+              "name": "Sahne",
+              "price": 1
+            },
+            {
+              "name": "Weitere Auswahl",
+              "price": 1
+            },
+            {
+              "name": "Weitere Specials je",
+              "price": 1.5
+            }
+          ]
+        },
+        {
+          "title": "Mini Pancakes",
+          "items": [
+            {
+              "name": "Mini Pancakes, 12 Stück (Schritt 1–4)",
+              "price": 7.5
+            },
+            {
+              "name": "Eiskugel",
+              "price": 1.5
+            },
+            {
+              "name": "Sahne",
+              "price": 1
+            },
+            {
+              "name": "Weitere Auswahl",
+              "price": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

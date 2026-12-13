@@ -1,0 +1,216 @@
+{
+  "waffel": {
+    "title": "Bubble Waffel",
+    "base": 9,
+    "image": "img/waffle.jpg",
+    "steps": [
+      {
+        "title": "Waffelteig",
+        "icon": "teig",
+        "type": "one",
+        "free": 1,
+        "options": [
+          "Vanille",
+          "Schoko",
+          "Halb/halb"
+        ]
+      },
+      {
+        "title": "Aufstrich",
+        "icon": "aufstrich",
+        "type": "multi",
+        "free": 1,
+        "add": 1,
+        "options": [
+          "Nutella",
+          "Kokos-Cream",
+          "Bueno-Cream",
+          "Erdnussbutter",
+          "Weiße Schokolade",
+          "Puderzucker",
+          "Pistazie-Cream",
+          "Lotus-Cream"
+        ]
+      },
+      {
+        "title": "Specials",
+        "icon": "special",
+        "type": "multi",
+        "free": 1,
+        "add": 1.5,
+        "options": [
+          "Bueno",
+          "Giotto",
+          "Oreo",
+          "Raffaello",
+          "Kitkat",
+          "Toffifee",
+          "Yogurette",
+          "Lotus Kekse",
+          "Schokobons",
+          "Kinder Riegel",
+          "Kinder Country",
+          "Reeses"
+        ]
+      },
+      {
+        "title": "Früchte",
+        "icon": "fruit",
+        "type": "multi",
+        "free": 2,
+        "add": 1,
+        "options": [
+          "Erdbeeren",
+          "Blaubeeren",
+          "Himbeeren",
+          "Bananen",
+          "Datteln"
+        ]
+      },
+      {
+        "title": "Toppings",
+        "icon": "topping",
+        "type": "multi",
+        "free": 1,
+        "add": 1,
+        "options": [
+          "Lotus Streusel",
+          "Schoko Crisps",
+          "Kokosraspeln",
+          "Oreo Streusel",
+          "Schokoflocken weiß",
+          "Schokoflocken Vollmilch",
+          "Streusel",
+          "Haselnuss",
+          "Krokant",
+          "Smarties",
+          "Pistazien"
+        ]
+      },
+      {
+        "title": "Soßen",
+        "icon": "sauce",
+        "type": "multi",
+        "free": 1,
+        "add": 1,
+        "options": [
+          "Schokolade",
+          "Bueno",
+          "Blaubeere",
+          "Erdbeere",
+          "Toffee",
+          "Pistazie",
+          "Nutella",
+          "Lotus",
+          "Kokosnuss",
+          "Weiße Schoko",
+          "Karamell",
+          "Haselnuss"
+        ]
+      },
+      {
+        "title": "Extras",
+        "icon": "extras",
+        "type": "extras",
+        "extras": [
+          {
+            "name": "Eiskugel",
+            "price": 1.5
+          },
+          {
+            "name": "Sahne",
+            "price": 1
+          }
+        ]
+      }
+    ]
+  },
+  "pancakes": {
+    "title": "Mini Pancakes · 12 Stück",
+    "base": 7.5,
+    "image": "img/pancake.jpg",
+    "steps": [
+      {
+        "title": "Teig",
+        "icon": "teig",
+        "type": "one",
+        "free": 1,
+        "options": [
+          "Vanille",
+          "Schoko",
+          "Halb/halb"
+        ]
+      },
+      {
+        "title": "Früchte",
+        "icon": "fruit",
+        "type": "multi",
+        "free": 2,
+        "add": 1,
+        "options": [
+          "Erdbeeren",
+          "Blaubeeren",
+          "Himbeeren",
+          "Bananen",
+          "Datteln"
+        ]
+      },
+      {
+        "title": "Soßen",
+        "icon": "sauce",
+        "type": "multi",
+        "free": 2,
+        "add": 1,
+        "options": [
+          "Schokolade",
+          "Bueno",
+          "Blaubeere",
+          "Erdbeere",
+          "Toffee",
+          "Pistazie",
+          "Nutella",
+          "Lotus",
+          "Kokosnuss",
+          "Weiße Schoko",
+          "Karamell",
+          "Haselnuss"
+        ]
+      },
+      {
+        "title": "Toppings",
+        "icon": "topping",
+        "type": "multi",
+        "free": 1,
+        "add": 1,
+        "options": [
+          "Lotus Streusel",
+          "Schoko Crisps",
+          "Kokosraspeln",
+          "Oreo Streusel",
+          "Schokoflocken weiß",
+          "Schokoflocken Vollmilch",
+          "Streusel",
+          "Haselnuss",
+          "Krokant",
+          "Smarties",
+          "Pistazien"
+        ]
+      },
+      {
+        "title": "Extras",
+        "icon": "extras",
+        "type": "extras",
+        "extras": [
+          {
+            "name": "Eiskugel",
+            "price": 1.5
+          },
+          {
+            "name": "Sahne",
+            "price": 1
+          }
+        ]
+      }
+    ]
+  }
+}

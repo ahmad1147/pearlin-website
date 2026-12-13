@@ -1,0 +1,73 @@
+{
+  "headline": "Mehr als nur ein Café",
+  "intro": "Bubble Tea, Frappés, Matcha, cremige Milchshakes und Bubble Waffeln, die du Schritt für Schritt selbst zusammenstellst. Mit Milch nach Wahl, auch laktosefrei, Kokos oder Hafer.",
+  "marquee": [
+    "Bubble Tea",
+    "Frappé",
+    "Matcha Latte",
+    "Bubble Waffel",
+    "Milchshakes",
+    "Açaí Bowl",
+    "Mini Pancakes",
+    "Iced Coffee",
+    "Soda",
+    "Milk Tea"
+  ],
+  "phone": "0176 84919556",
+  "street": "Chemnitzer Straße 13",
+  "city": "38226 Salzgitter",
+  "delivery": {
+    "lieferando": "https://www.lieferando.de/speisekarte/pearl-in-toppingstation-38226-salzgitter-lebenstedt",
+    "wolt": "https://wolt.com/de/deu/salzgitter/restaurant/pearl-in-toppingstation",
+    "ubereats": "https://www.ubereats.com/de/store/pearl-in-toppingstation/PvQ4Y-DgWGun_7tIYfw0-g"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/pearl_in_toppingstation/",
+    "tiktok": "https://www.tiktok.com/@pearl_in_toppingstation",
+    "facebook": "https://www.facebook.com/search/top?q=Pearl%20In%20Topping%20Station"
+  },
+  "hours": [
+    {
+      "day": "Montag",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00"
+    },
+    {
+      "day": "Dienstag",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00"
+    },
+    {
+      "day": "Mittwoch",
+      "closed": true,
+      "open": "13:00",
+      "close": "23:00"
+    },
+    {
+      "day": "Donnerstag",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00"
+    },
+    {
+      "day": "Freitag",
+      "closed": false,
+      "open": "13:00",
+      "close": "00:00"
+    },
+    {
+      "day": "Samstag",
+      "closed": false,
+      "open": "13:00",
+      "close": "00:00"
+    },
+    {
+      "day": "Sonntag",
+      "closed": false,
+      "open": "13:00",
+      "close": "23:00"
+    }
+  ]
+}

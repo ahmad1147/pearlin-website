@@ -1,0 +1,115 @@
+media:
+  input: img
+  output: img
+
+content:
+  - name: menu
+    label: Speisekarte
+    type: file
+    path: content/menu.json
+    fields:
+      - name: categories
+        label: Kategorien
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Interne ID (nicht ändern)", type: string, required: true }
+          - { name: title, label: Name, type: string, required: true }
+          - { name: subtitle, label: Untertitel, type: string }
+          - { name: image, label: Großes Bild, type: image }
+          - { name: photo, label: Freigestelltes Produktfoto, type: image }
+          - name: groups
+            label: Gruppen
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Überschrift, type: string, required: true }
+              - { name: priceM, label: "Preis Medium (leer = Preis je Artikel)", type: number }
+              - { name: priceL, label: Preis Large, type: number }
+              - { name: milk, label: Milchsorten anzeigen, type: boolean }
+              - name: items
+                label: Artikel
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Name, type: string, required: true }
+                  - { name: price, label: "Preis (nur ohne Medium/Large)", type: number }
+                  - { name: photo, label: Foto, type: image }
+                  - { name: soldOut, label: Ausverkauft, type: boolean }
+              - name: extras
+                label: Extras
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Name, type: string }
+                  - { name: price, label: Aufpreis, type: number }
+
+  - name: site
+    label: Kontakt, Zeiten & Texte
+    type: file
+    path: content/site.json
+    fields:
+      - { name: headline, label: Überschrift, type: string, required: true }
+      - { name: intro, label: Einleitung, type: text }
+      - { name: marquee, label: Laufband, type: string, list: true }
+      - { name: phone, label: Telefon, type: string, required: true }
+      - { name: street, label: Straße, type: string }
+      - { name: city, label: PLZ und Ort, type: string }
+      - name: delivery
+        label: Lieferdienste (leer = ausblenden)
+        type: object
+        fields:
+          - { name: lieferando, type: string }
+          - { name: wolt, type: string }
+          - { name: ubereats, type: string }
+      - name: social
+        label: Social Media (leer = ausblenden)
+        type: object
+        fields:
+          - { name: instagram, type: string }
+          - { name: tiktok, type: string }
+          - { name: facebook, type: string }
+      - name: hours
+        label: Öffnungszeiten
+        type: object
+        list: true
+        fields:
+          - { name: day, label: "Tag (nicht ändern)", type: string, required: true }
+          - { name: closed, label: Ruhetag, type: boolean }
+          - { name: open, label: "Öffnet (z. B. 13:00)", type: string }
+          - { name: close, label: "Schließt (00:00 = Mitternacht)", type: string }
+
+  - name: builder
+    label: Waffel & Pancake Konfigurator
+    type: file
+    path: content/builder.json
+    fields:
+      - name: waffel
+        label: Bubble Waffel
+        type: object
+        fields: &builder
+          - { name: title, label: Name, type: string }
+          - { name: base, label: Grundpreis, type: number }
+          - { name: image, label: Bild, type: image }
+          - name: steps
+            label: Schritte
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Name, type: string }
+              - { name: icon, label: "Symbol (nicht ändern)", type: string }
+              - { name: type, label: "Art: one, multi oder extras", type: string }
+              - { name: free, label: Anzahl inklusive, type: number }
+              - { name: add, label: Preis je weitere, type: number }
+              - { name: options, label: Auswahl, type: string, list: true }
+              - name: extras
+                label: Extras mit Preis
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Name, type: string }
+                  - { name: price, label: Preis, type: number }
+      - name: pancakes
+        label: Mini Pancakes
+        type: object
+        fields: *builder
