@@ -101,6 +101,37 @@ label.switch{display:flex;align-items:center;gap:8px;margin:0;min-height:44px;cu
   #bar{left:0;bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== phones ===== */
+.two{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+@media(max-width:600px){
+  header{padding-top:12px;gap:8px}
+  header h1{width:100%;font-size:1.3rem}
+  header .row{width:100%;flex-wrap:nowrap;gap:6px;align-items:center}
+  header .row a{margin-left:auto;font-size:.85rem;min-width:0;text-align:right;line-height:1.25}
+  header .row button{padding:0 12px;font-size:.85rem}
+  header .prefs button{min-width:44px}
+  main{padding-left:12px;padding-right:12px}
+  .card{padding:14px}
+  .hero .row{width:100%}
+  .hero .row button{flex:1;padding:0 8px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grid>.card{padding:12px 10px}
+  .big{font-size:1.6rem}
+  .row .price{flex:1 1 0;width:auto;min-width:0;align-self:flex-end}
+  .row>.grow{flex-basis:100%}
+  .row>.switch{width:100%}
+  .row>.mute{width:100%}
+  .item .top{gap:8px;padding:8px 10px}
+  .item .top .switch{font-size:.75rem;flex-direction:column;gap:2px;flex:none}
+  .item .thumb{width:40px;height:40px}
+  .item .body{padding:12px}
+  #bar{width:calc(100% - 20px);padding-left:12px;font-size:.85rem}
+  nav button{min-width:0;padding-left:0;padding-right:0;font-size:.64rem;letter-spacing:-.01em}
+}
+@media(max-width:360px){
+  nav button{flex:1 1 auto;font-size:.6rem}
+}
 </style>
 </head>
 <body>
